@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesuvius-ct-synth"
+version = "0.2.0"
+description = "Multi-scale procedural synchrotron micro-CT simulator for rolled Herculaneum papyrus scrolls, multi-size cubes, unrolled surfaces, and synthetic 3D ink."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.6",
+    "pyright>=1.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/prabal-rje/vesuvius-ct-synth"
+Repository = "https://github.com/prabal-rje/vesuvius-ct-synth"
+Issues = "https://github.com/prabal-rje/vesuvius-ct-synth/issues"
+
+[project.scripts]
+vesuvius-ct-synth = "vesuvius_ct_synth.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"vesuvius_ct_synth.native" = ["*.c", "*.h"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C901", "S110"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
